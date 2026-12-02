@@ -1,86 +1,73 @@
-# Premed Coaching — Malena Long
+# Malena Long | Pre-Med Coaching & MCAT Mentoring
 
-A responsive, single-page website promoting **Malena Long's pre-med coaching and mentoring services**. Built with semantic HTML and vanilla JavaScript, it presents her profile, credentials, and coaching offerings to prospective medical school applicants.
+A responsive, single-page website for **Malena Long's pre-med coaching and mentoring services**. Built with semantic HTML, CSS, and vanilla JavaScript — no frameworks, no build step.
 
-> **Status:** Initialized — planning has not started yet. No site code exists yet; this repository currently holds the project scaffolding and the AI-assisted development workflow configuration.
+## About
 
-## About the Coach
+Malena Long is a current MD student offering affordable one-on-one coaching for students on the path to medical school. Highlights featured on the site:
 
-| Credential | Detail |
+- Accepted to two U.S. MD programs; interviewed at four
+- 504 MCAT (84th percentile CARS)
+- 3.975 undergraduate GPA in Biology
+
+## Site Sections
+
+| Section | Contents |
 |---|---|
-| Undergraduate GPA | 3.975 |
-| MCAT | 504 |
+| **Home** | Hero with calls to action |
+| **About** | Bio, headshot, and "Why Work With Me?" highlights |
+| **Services** | Premed Mentoring, Application Coaching, Interview Preparation, MCAT Study Coaching |
+| **Who I Can Help** | High school students through medical school applicants |
+| **Pricing** | Individual sessions at $20–30/hour, virtual via Zoom or Google Meet |
+| **FAQ** | Accordion of common questions |
+| **Contact** | Session request form |
 
-## Planned Services Highlighted on the Site
+## Features
 
-- **MCAT strategy** — study planning, test-taking approach, and score improvement
-- **Application coaching** — personal statement, school list, and primary/secondary applications
-- **Interview prep** — traditional and MMI interview practice and feedback
-
-## Tech Stack
-
-- Semantic HTML5
-- CSS (responsive, mobile-first)
-- Vanilla JavaScript (no framework)
+- Responsive, mobile-first layout with a collapsible mobile nav
+- Sticky header with active-section highlighting while scrolling
+- Smooth scrolling with sticky-header offset
+- Scroll-triggered reveal animations
+- Single-open FAQ accordion with accessible `aria-expanded` states
+- Client-side form validation, with submissions delivered by email through [Web3Forms](https://web3forms.com/)
 
 ## Project Structure
 
 ```
-PremedCoaching/
-├── src/                 # Website source code (created during implementation)
-├── artifacts/           # Planning and design documents
-│   ├── exploration/     # Research, feasibility, domain analysis
-│   ├── planning/        # Product brief, PRD
-│   ├── design/          # Architecture, UX, ADRs (design/decisions/)
-│   ├── implementation/  # Stories, sprint status
-│   ├── reviews/         # Code reviews, retrospectives
-│   └── context/         # Project context, decision log
-├── overrides/           # Custom agent overrides
-├── .claude/             # Claude Code agents, rules, and hooks
-├── CLAUDE.md            # Project instructions for Claude Code
-├── project.yaml         # Project phase/status tracking
-└── swarm.yaml           # BMAD Swarm configuration
+preMedCoachingProd/
+├── index.html              # Single-page site markup
+├── css/
+│   └── styles.css          # All styles (navy/teal palette, Inter font)
+├── js/
+│   ├── faqAccordion.js     # Pure logic: which FAQ item is open
+│   ├── navHighlight.js     # Pure logic: which nav link is active
+│   ├── formValidation.js   # Pure logic: contact form validation
+│   └── script.js           # DOM wiring that uses the modules above
+└── images/
+    ├── malena-headshot.jpg
+    └── medical-icon.png    # Favicon
 ```
 
-## Development Workflow
+The logic modules use a UMD-style wrapper, so they work as browser globals (`window.FaqAccordion`, etc.) and can also be `require`d in Node for unit testing.
 
-This project is developed with BMAD Swarm on top of Claude Code, which coordinates specialized AI agents (strategist, architect, developer, reviewer, QA, and others) through these phases:
+## Running Locally
 
-1. **Ideation** — brainstorming and concept refinement
-2. **Exploration** — research and feasibility
-3. **Definition** — product brief and PRD *(requires human approval)*
-4. **Design** — architecture and UX *(requires human approval)*
-5. **Implementation** — stories, test-driven development, adversarial code review
-6. **Delivery** — final validation and handoff
-
-Quality standards:
-
-- All code must have tests (TDD workflow).
-- All code must pass adversarial review before merge.
-- The PRD and architecture require human approval before downstream work begins.
-
-To start the workflow:
+No build tools are required. Either open `index.html` directly in a browser, or serve the folder:
 
 ```bash
-bmad-swarm start
+npx serve .
+# or
+python -m http.server 8000
 ```
 
-To regenerate the generated config after changing `swarm.yaml`:
+## Contact Form
 
-```bash
-bmad-swarm update
-```
+The form posts to `https://api.web3forms.com/submit` using the access key in a hidden field in `index.html`. Web3Forms access keys are meant to be public; submissions are emailed to the address registered with that key. To send submissions to a different inbox, generate a new key at web3forms.com and replace the `access_key` value.
 
-## Running the Site Locally
+## Deployment
 
-Once the site exists in `src/`, it can be served with any static file server, for example:
-
-```bash
-npx serve src
-```
-
-or simply open `src/index.html` in a browser.
+The site is fully static and can be hosted on any static host, such as GitHub Pages, Netlify, or Vercel. For GitHub Pages: **Settings → Pages → Deploy from branch → `main` / root**.
 
 ## License
 
-All rights reserved. Content and branding belong to Malena Long.
+© Malena Long Pre-Med Coaching. All rights reserved.
