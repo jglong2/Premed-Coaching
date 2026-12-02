@@ -1,0 +1,33 @@
+project:
+  name: malenaApp
+  description: >-
+    Malena Long Premed Coaching Website -- A responsive, single-page website built with semantic HTML and vanilla
+    JavaScript to promote Malena Long's pre-med coaching and mentoring services. Translates her profile, credentials
+    (3.975 undergrad GPA, 504 MCAT), and offerings (MCAT strategy, application coaching, interview prep) into an
+    engaging digital presence.
+  type: web-app
+stack:
+  language: JavaScript
+methodology:
+  autonomy: guided
+  phases:
+    exploration:
+      enabled: true
+    definition:
+      enabled: true
+    design:
+      enabled: true
+    implementation:
+      enabled: true
+      parallel_devs: 2
+    delivery:
+      enabled: true
+  quality:
+    require_tests: true
+    require_review: true
+    require_human_approval:
+      - prd
+      - architecture
+output:
+  artifacts_dir: ./artifacts
+  code_dir: ./src
